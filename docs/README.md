@@ -19,3 +19,4 @@ Each ADR records one decision: its context, what was decided, the alternatives c
 | [0002](adr/0002-staging-on-vps-with-compose.md) | Staging on a single VPS running Docker Compose | Accepted |
 | [0003](adr/0003-local-dev-api-on-host-postgres-in-compose.md) | Local dev: API on the host, only Postgres in Compose | Accepted |
 | [0004](adr/0004-configuration-through-environment-variables.md) | Configuration through environment variables | Accepted |
+| [0005](adr/0005-tracked-games-and-collection-interval.md) | Tracked games, 30-minute collection and recent releases | Accepted |

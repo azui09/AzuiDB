@@ -68,8 +68,23 @@ The answer is keyed by appid: `{"730": {"success": true, "data": {...}}}`. Field
 | `price_overview` | `null` for free games. A missing price is normal, not an error. |
 | `is_free` | Free-to-play flag. |
 
+Cases seen when calling it for every charted game (2026-11-26):
+
+- `success: false` with no `data` for some appids that are in the charts. The game is kept with no name instead of failing the run.
+- `release_date.date` can be text such as `"To be announced"` (with `coming_soon: true`). Such games have no release date.
+- `filters=basic,release_date` returns only the fields needed, which keeps the answer small. It works with a single appid.
+
+## Rejected sources
+
+Tried for the recent releases table and not used ([ADR 0005](adr/0005-tracked-games-and-collection-interval.md)):
+
+| Endpoint | Why not |
+| -------- | ------- |
+| `store.steampowered.com/api/featuredcategories` → `new_releases` | 30 latest releases by date, not by popularity. Prices follow the caller's IP region (BRL from Brazil). |
+| `store.steampowered.com/search/results/?filter=popularnew&json=1` | The filter was ignored: it returned old games. |
+
 ## Not verified yet
 
-- Rate limits of each endpoint, especially the store `appdetails`.
+- Rate limits of each endpoint. 116 `appdetails` calls at one per 1.5 s were all answered.
 - Every `release_date.date` format Steam uses (for example games with only a month or a year).
 - How often the chart endpoints refresh.
